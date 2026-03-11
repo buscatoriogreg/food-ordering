@@ -15,25 +15,25 @@ const Filter = ({ categories }: { categories: Category[] }) => {
         else router.setParams({ category: id });
     };
 
-    const filterData: (Category | { $id: string; name: string })[] = categories
-        ? [{ $id: 'all', name: 'All' }, ...categories]
-        : [{ $id: 'all', name: 'All' }]
+    const filterData = categories
+        ? [{ id: 'all', name: 'All' }, ...categories.map(c => ({ id: c.name, name: c.name }))]
+        : [{ id: 'all', name: 'All' }]
 
     return (
         <FlatList
             data={filterData}
-            keyExtractor={(item) => item.$id}
+            keyExtractor={(item) => item.id.toString()}
             horizontal
             showsHorizontalScrollIndicator={false}
             contentContainerClassName="gap-x-2 pb-3"
             renderItem={({ item }) => (
                 <TouchableOpacity
-                    key={item.$id}
-                    className={cn('filter', active === item.$id ? 'bg-amber-500' : 'bg-white')}
+                    key={item.id}
+                    className={cn('filter', active === item.id ? 'bg-amber-500' : 'bg-white')}
                     style={Platform.OS === 'android' ? { elevation: 5, shadowColor: '#878787'} : {}}
-                    onPress={() => handlePress(item.$id)}
+                    onPress={() => handlePress(item.id.toString())}
                 >
-                    <Text className={cn('body-medium', active === item.$id ? 'text-white' : 'text-gray-200')}>{item.name}</Text>
+                    <Text className={cn('body-medium', active === item.id ? 'text-white' : 'text-gray-200')}>{item.name}</Text>
                 </TouchableOpacity>
             )}
         />

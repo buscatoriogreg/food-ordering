@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import {User} from "@/type";
-import {getCurrentUser} from "@/lib/appwrite";
+import {getCurrentUser} from "@/lib/api";
 
 type AuthState = {
     isAuthenticated: boolean;

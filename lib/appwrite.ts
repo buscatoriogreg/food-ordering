@@ -1,5 +1,6 @@
 import {Account, Avatars, Client, Databases, ID, Query, Storage} from "react-native-appwrite";
 import {CreateUserParams, GetMenuParams, SignInParams} from "@/type";
+import {Platform} from "react-native";
 
 export const appwriteConfig = {
     endpoint: process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT!,
@@ -18,8 +19,11 @@ export const client = new Client();
 
 client
     .setEndpoint(appwriteConfig.endpoint)
-    .setProject(appwriteConfig.projectId)
-    .setPlatform(appwriteConfig.platform)
+    .setProject(appwriteConfig.projectId);
+
+if (Platform.OS !== 'web') {
+    client.setPlatform(appwriteConfig.platform);
+}
 
 export const account = new Account(client);
 export const databases = new Databases(client);

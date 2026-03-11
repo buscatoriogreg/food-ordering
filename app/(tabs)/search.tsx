@@ -1,7 +1,7 @@
 import {FlatList, Text, View} from 'react-native'
 import {SafeAreaView} from "react-native-safe-area-context";
 import useAppwrite from "@/lib/useAppwrite";
-import {getCategories, getMenu} from "@/lib/appwrite";
+import {getCategories, getMenu} from "@/lib/api";
 import {useLocalSearchParams} from "expo-router";
 import {useEffect} from "react";
 import CartButton from "@/components/CartButton";
@@ -35,7 +35,7 @@ const Search = () => {
                         </View>
                     )
                 }}
-                keyExtractor={item => item.$id}
+                keyExtractor={item => String(item.id)}
                 numColumns={2}
                 columnWrapperClassName="gap-7"
                 contentContainerClassName="gap-7 px-5 pb-32"

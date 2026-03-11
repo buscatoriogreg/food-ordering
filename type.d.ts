@@ -1,6 +1,5 @@
-import { Models } from "react-native-appwrite";
-
-export interface MenuItem extends Models.Document {
+export interface MenuItem {
+    id: number;
     name: string;
     price: number;
     image_url: string;
@@ -9,14 +8,17 @@ export interface MenuItem extends Models.Document {
     protein: number;
     rating: number;
     type: string;
+    category_name?: string;
 }
 
-export interface Category extends Models.Document {
+export interface Category {
+    id: number;
     name: string;
     description: string;
 }
 
-export interface User extends Models.Document {
+export interface User {
+    id: number;
     name: string;
     email: string;
     avatar: string;
@@ -90,7 +92,7 @@ interface ProfileFieldProps {
     icon: ImageSourcePropType;
 }
 
-interface CreateUserPrams {
+interface CreateUserParams {
     email: string;
     password: string;
     name: string;

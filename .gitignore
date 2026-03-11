@@ -39,3 +39,14 @@ yarn-error.*
 app-example
 
 .env.local
+
+# Server
+server/
+downloads/
+
+# IDE
+.idea/
+
+# Android build
+android/
+ios/
